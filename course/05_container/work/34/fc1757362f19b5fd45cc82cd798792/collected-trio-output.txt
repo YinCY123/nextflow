@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/container/work/c7/60b6b678ae8b23963e55999c72369d/collected-trio-output.txt

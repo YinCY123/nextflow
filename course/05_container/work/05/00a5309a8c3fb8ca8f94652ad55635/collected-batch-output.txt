@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/container/work/7e/c33122a3726e1d33b0e51fb597b458/collected-batch-output.txt

@@ -1,0 +1,27 @@
+2026-05-28 10:25:03	2.8s	special_woese	ERR	44ea45218b7cd92c76f59455f314b2dc	167fc246-377b-44ac-a06c-eeb1a81cc259	nextflow run config.nf
+2026-05-28 10:27:34	2.6s	wise_kalam	ERR	67165239c3fd773d69b0dda5643b2dd9	a3be4020-7258-4932-8a8a-e7df799f6349	nextflow run config.nf
+2026-05-28 10:28:27	4.7s	disturbed_majorana	OK	67165239c3fd773d69b0dda5643b2dd9	8e4fd587-27d5-41ca-ac19-7a15b319ad5e	nextflow run config.nf
+2026-05-28 10:40:24	3.7s	zen_curie	OK	d7542bfc9b87fe77d826ee9cd011f9d0	14d96bc8-b79b-48b8-89ce-bab15fc16784	nextflow run config.nf
+2026-05-28 11:02:57	4.4s	tender_ardinghelli	OK	15a2d34660b3ee427daa8e20c6fcae1e	1b4bc34c-164f-410b-a75a-cc97d2e492e4	nextflow run config.nf -params-file test-parameters.yaml
+2026-05-28 11:11:46	4.4s	focused_swanson	OK	15a2d34660b3ee427daa8e20c6fcae1e	9d6fddbb-6675-45eb-b81f-d72a36b837b5	nextflow run config.nf -params-file test-parameters.yaml -output-dir custom-outdir
+2026-05-28 11:14:36	-	disturbed_meitner	-	26eee3c2da96f378518d22981b6ef422	d139b363-549b-4592-84d2-96741e5a4e07	nextflow run config.nf -output-dir custom-dir-1
+2026-05-28 11:15:20	4.3s	jolly_swirles	OK	26eee3c2da96f378518d22981b6ef422	6d93002a-2847-40fa-b0f2-4f088c376e5c	nextflow run config.nf -output-dir custom-dir-1
+2026-05-28 11:37:45	4.7s	tender_shannon	OK	26eee3c2da96f378518d22981b6ef422	5508933a-0ba0-4264-b26d-aa706254df42	nextflow run config.nf --batch my_run
+2026-05-28 11:40:34	3.7s	marvelous_hugle	OK	26eee3c2da96f378518d22981b6ef422	e363c603-7c8b-4e97-a34c-64abdb3ac599	nextflow run config.nf --batch my_run
+2026-05-28 11:44:38	3.7s	nice_murdock	OK	26eee3c2da96f378518d22981b6ef422	4f56aee7-2f7e-44e6-a750-42dcddeac568	nextflow run config.nf --batch my_run
+2026-05-28 11:45:32	3.7s	magical_swirles	OK	26eee3c2da96f378518d22981b6ef422	646a4efb-180a-4f87-84d8-463379db5f85	nextflow run config.nf --batch my_run
+2026-05-28 11:51:00	-	romantic_hodgkin	-	e53a51c155aa8f7bac332b2541dc1c27	2232025d-dae7-49d7-b2bf-cde055b0111a	nextflow run config.nf --batch rep2
+2026-05-28 11:53:03	4.2s	intergalactic_perlman	OK	0dedf18fc1571fe387a840342c9e70d4	c21f157f-7b32-4db7-bb83-35c0e59555ea	nextflow run config.nf --batch rep2
+2026-05-28 11:54:10	-	ecstatic_fermat	-	8fce4e3d3e2c240043b1d942f0e01c94	f4bbc1b9-adda-4e6f-b028-ae3d0b18a944	nextflow run config.nf --batch rep3
+2026-05-28 11:54:44	3.8s	adoring_kare	OK	a5a598eb5e9d8a80246cb78dfc0eb88e	18ddf4a5-b098-4b4a-b890-c41ef7de1e61	nextflow run config.nf --batch rep3
+2026-05-28 11:57:21	3.8s	tender_wiles	OK	0dedf18fc1571fe387a840342c9e70d4	43df16b4-7c2c-4316-96c0-a1cda30e5a93	nextflow run config.nf --batch rep3
+2026-05-28 11:58:25	4.3s	sad_thompson	OK	228c9e6fadbf08beaff53d00e4b0249f	4bd5e125-dad6-45b9-9c92-0472f0595a63	nextflow run config.nf --batch output_mode
+2026-05-28 11:59:54	-	astonishing_lamport	-	9d69ad94b0a749716dcdc6008ed556eb	1b1dc087-88c3-44d9-9066-4c1c4f0e4f04	nextflow run config.nf --batch output_mode
+2026-05-28 12:00:51	4.4s	silly_franklin	OK	aae543375d5177ca986035371bf0d85c	8ec08dca-32b9-41be-a3b1-b777973f10fc	nextflow run config.nf --batch output_mode
+2026-05-28 12:29:44	2m 3s	boring_engelbart	OK	aae543375d5177ca986035371bf0d85c	1ec1fb07-8396-4563-9c2d-bf80cb38e4a3	nextflow run config.nf --batch conda
+2026-05-28 12:42:33	-	infallible_hodgkin	-	aae543375d5177ca986035371bf0d85c	0a18427f-3417-4f1f-93a7-6d4ec16fe6a5	nextflow run config.nf --batch conda
+2026-05-28 12:45:57	-	compassionate_lamarr	-	aae543375d5177ca986035371bf0d85c	dbde3c62-c9a5-47ab-b2f5-3290c396dde4	nextflow run config.nf --batch conda
+2026-05-28 12:48:07	4.2s	loquacious_raman	OK	aae543375d5177ca986035371bf0d85c	c05d34ab-6b12-4f15-96b7-5f68b1f7ccf1	nextflow run config.nf --batch conda -with-report config_report.html
+2026-05-28 12:50:56	4.4s	magical_poincare	OK	aae543375d5177ca986035371bf0d85c	08d4b0f6-e35f-4115-b1d8-ba319fef61e9	nextflow run config.nf --batch conda -with-report config_report.html
+2026-05-28 12:53:28	3.9s	prickly_noether	OK	aae543375d5177ca986035371bf0d85c	8396091d-6ef2-464f-a659-77071bd6cad4	nextflow run config.nf --batch conda -with-report config_report.html
+2026-05-28 14:28:30	5.5s	prickly_coulomb	OK	aae543375d5177ca986035371bf0d85c	06b15e66-b7cf-4fac-9ed1-26079abb3020	nextflow run config.nf -profile my_laptop

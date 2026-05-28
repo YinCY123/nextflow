@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/config/work/06/bab5327fba64060a6a7e6c37b63e85/collected-output_mode-output.txt

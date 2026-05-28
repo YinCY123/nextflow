@@ -1,0 +1,3 @@
+input: "data/greeting.csv"
+batch: "yaml"
+character: "stegosaurus"

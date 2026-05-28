@@ -1,0 +1,109 @@
+May-28 12:29:43.364 [main] DEBUG nextflow.cli.Launcher - Setting http proxy: ProxyConfig[protocol=http; host=127.0.0.1; port=7890]
+May-28 12:29:43.396 [main] DEBUG nextflow.cli.Launcher - Setting https proxy: ProxyConfig[protocol=https; host=127.0.0.1; port=7890]
+May-28 12:29:43.396 [main] DEBUG nextflow.cli.Launcher - $> nextflow run config.nf --batch conda
+May-28 12:29:43.472 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 26.04.2
+May-28 12:29:43.492 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/home/yincy/.nextflow/plugins; core-plugins: nf-amazon@3.9.1,nf-azure@1.22.4,nf-cloudcache@0.6.0,nf-codecommit@0.5.2,nf-console@1.3.0,nf-google@1.27.2,nf-k8s@1.5.3,nf-seqera@0.20.0,nf-tower@1.27.0,nf-wave@1.20.0
+May-28 12:29:43.517 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+May-28 12:29:43.518 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+May-28 12:29:43.522 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.14.1 in 'deployment' mode
+May-28 12:29:43.537 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+May-28 12:29:43.667 [main] DEBUG nextflow.plugin.PluginUpdater - Using plugin repository: HttpPluginRepository [registry]; url=https://registry.nextflow.io/api
+May-28 12:29:43.673 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+May-28 12:29:43.700 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /home/yincy/disk14/git/nextflow/config/nextflow.config
+May-28 12:29:43.702 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /home/yincy/disk14/git/nextflow/config/nextflow.config
+May-28 12:29:43.705 [main] DEBUG nextflow.config.ConfigParserFactory - Using config parser v2
+May-28 12:29:43.721 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
+May-28 12:29:44.137 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+May-28 12:29:44.137 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+May-28 12:29:44.155 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /home/yincy/.nextflow/secrets/store.json
+May-28 12:29:44.158 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@806996] - activable => nextflow.secret.LocalSecretsProvider@806996
+May-28 12:29:44.171 [main] DEBUG nextflow.cli.CmdRun - Launching `config.nf` [boring_engelbart] - revision: aae543375d
+May-28 12:29:44.254 [main] DEBUG nextflow.Session - Session UUID: 1ec1fb07-8396-4563-9c2d-bf80cb38e4a3
+May-28 12:29:44.254 [main] DEBUG nextflow.Session - Run name: boring_engelbart
+May-28 12:29:44.254 [main] DEBUG nextflow.Session - Executor pool size: 16
+May-28 12:29:44.263 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+May-28 12:29:44.270 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=48; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+May-28 12:29:44.292 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 26.04.2 build 12216
+  Created: 21-05-2026 21:22 UTC (22-05-2026 05:22 CDT)
+  System: Linux 6.8.0-117-generic
+  Runtime: Groovy 4.0.31 on OpenJDK 64-Bit Server VM 21.0.10+7-Ubuntu-124.04
+  Encoding: UTF-8 (UTF-8)
+  Process: 621072@yincy-Ubuntu [127.0.1.1]
+  CPUs: 16 - Mem: 94.2 GB (8.4 GB) - Swap: 30 GB (30 GB)
+May-28 12:29:44.313 [main] DEBUG nextflow.Session - Work-dir: /home/yincy/disk14/git/nextflow/config/work [ext2/ext3]
+May-28 12:29:44.314 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /home/yincy/disk14/git/nextflow/config/bin
+May-28 12:29:44.322 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+May-28 12:29:44.332 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+May-28 12:29:44.334 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+May-28 12:29:44.366 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+May-28 12:29:44.376 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 17; maxThreads: 1000
+May-28 12:29:44.524 [main] DEBUG nextflow.Session - Session start
+May-28 12:29:44.529 [main] DEBUG nextflow.script.ScriptLoaderFactory - Using script parser v2
+May-28 12:29:44.928 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+May-28 12:29:45.150 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+May-28 12:29:45.150 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+May-28 12:29:45.159 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+May-28 12:29:45.167 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=16; memory=94.2 GB; capacity=16; pollInterval=100ms; dumpInterval=5m
+May-28 12:29:45.169 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+May-28 12:29:45.225 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'sayHello': maxForks=0; fair=false; array=0
+May-28 12:29:45.277 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+May-28 12:29:45.278 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+May-28 12:29:45.279 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'convertToUpper': maxForks=0; fair=false; array=0
+May-28 12:29:45.294 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+May-28 12:29:45.295 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+May-28 12:29:45.296 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'collectGreetings': maxForks=0; fair=false; array=0
+May-28 12:29:45.309 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+May-28 12:29:45.310 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+May-28 12:29:45.312 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'cowpy': maxForks=0; fair=false; array=0
+May-28 12:29:45.334 [main] DEBUG nextflow.Session - Process names: cowpy, sayHello, convertToUpper, collectGreetings
+May-28 12:29:45.337 [main] DEBUG nextflow.Session - Igniting dataflow network (5)
+May-28 12:29:45.345 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > sayHello
+May-28 12:29:45.345 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > convertToUpper
+May-28 12:29:45.346 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > collectGreetings
+May-28 12:29:45.346 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > cowpy
+May-28 12:29:45.347 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  _nf_script_efe692f3fe790606: /home/yincy/disk14/git/nextflow/config/modules/cowpy.nf
+  _nf_script_5bed525f484d8dc0: /home/yincy/disk14/git/nextflow/config/modules/convertToUpper.nf
+  _nf_script_9cf71fdf92388ca0: /home/yincy/disk14/git/nextflow/config/modules/sayHello.nf
+  _nf_script_5c40900e7a188660: /home/yincy/disk14/git/nextflow/config/modules/collectGreetings.nf
+  Main: /home/yincy/disk14/git/nextflow/config/config.nf
+May-28 12:29:45.347 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+May-28 12:29:45.347 [main] DEBUG nextflow.Session - Session await
+May-28 12:29:45.558 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.561 [Task submitter] INFO  nextflow.Session - [2b/2c3686] Submitted process > sayHello (3)
+May-28 12:29:45.579 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.580 [Task submitter] INFO  nextflow.Session - [9a/89f771] Submitted process > sayHello (2)
+May-28 12:29:45.590 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 3; name: sayHello (3); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/2b/2c3686cf6803a80f85dec882a507a3]
+May-28 12:29:45.591 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.591 [Task submitter] INFO  nextflow.Session - [d0/30c3b0] Submitted process > sayHello (1)
+May-28 12:29:45.592 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=48; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+May-28 12:29:45.601 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 2; name: sayHello (2); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/9a/89f771965029157a91c3d20803d6c7]
+May-28 12:29:45.610 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: sayHello (1); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/d0/30c3b041af776d3674c704f924005b]
+May-28 12:29:45.644 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.645 [Task submitter] INFO  nextflow.Session - [0d/b67f2c] Submitted process > convertToUpper (1)
+May-28 12:29:45.650 [Actor Thread 15] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=48; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+May-28 12:29:45.656 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.657 [Task submitter] INFO  nextflow.Session - [57/c3fadc] Submitted process > convertToUpper (3)
+May-28 12:29:45.666 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.669 [Task submitter] INFO  nextflow.Session - [80/825224] Submitted process > convertToUpper (2)
+May-28 12:29:45.682 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 4; name: convertToUpper (1); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/0d/b67f2cec38a4829190fdacbff65753]
+May-28 12:29:45.698 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 5; name: convertToUpper (2); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/80/82522444886b001d7e706bf2e6eb57]
+May-28 12:29:45.799 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 6; name: convertToUpper (3); status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/57/c3fadc55a9563443b981f66f5e6a54]
+May-28 12:29:45.821 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:29:45.822 [Task submitter] INFO  nextflow.Session - [36/15182e] Submitted process > collectGreetings
+May-28 12:29:45.841 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 7; name: collectGreetings; status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/36/15182e618f3854700c6b7b1c5920a2]
+May-28 12:29:45.860 [Actor Thread 15] INFO  nextflow.conda.CondaCache - Creating env using conda: conda-forge::cowpy==1.1.5 [cache /home/yincy/disk14/git/nextflow/config/work/conda/env-898314d566668b6587ad714ae06b8520]
+May-28 12:31:45.380 [Actor Thread 15] DEBUG nextflow.conda.CondaCache - 'conda' create complete env=conda-forge::cowpy==1.1.5 path=/home/yincy/disk14/git/nextflow/config/work/conda/env-898314d566668b6587ad714ae06b8520
+May-28 12:31:45.393 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+May-28 12:31:45.394 [Task submitter] INFO  nextflow.Session - [38/1b5e85] Submitted process > cowpy
+May-28 12:31:46.493 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 8; name: cowpy; status: COMPLETED; exit: 0; error: -; workDir: /home/yincy/disk14/git/nextflow/config/work/38/1b5e85420e4a3007913f6c67445a99]
+May-28 12:31:46.495 [main] DEBUG nextflow.Session - Session await > all processes finished
+May-28 12:31:46.593 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+May-28 12:31:46.594 [main] DEBUG nextflow.Session - Session await > all barriers passed
+May-28 12:31:46.599 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+May-28 12:31:46.601 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+May-28 12:31:46.650 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=8; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=1.2s; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=3; peakCpus=3; peakMemory=0; ]
+May-28 12:31:46.853 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+May-28 12:31:46.864 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+May-28 12:31:46.864 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

@@ -1,0 +1,17 @@
+nextflow.trace/v2
+realtime=47
+%cpu=1055
+cpu_model=AMD Ryzen 7 3700X 8-Core Processor
+rchar=1779541
+wchar=1465
+syscr=328
+syscw=14
+read_bytes=0
+write_bytes=4096
+%mem=0
+vmem=13044
+rss=3652
+peak_vmem=13044
+peak_rss=3652
+vol_ctxt=2
+inv_ctxt=0

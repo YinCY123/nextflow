@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/config/work/c3/5f967ac37794b637178f791350a487/collected-rep3-output.txt

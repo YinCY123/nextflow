@@ -1,0 +1,67 @@
+// include modules
+include { sayHello } from './modules/sayHello.nf'
+include { convertToUpper } from './modules/convertToUpper.nf'
+include { collectGreetings } from './modules/collectGreetings.nf'
+include { cowpy } from './modules/cowpy.nf'
+
+// pipeline parameters
+params{
+    input: Path
+    // Path is the type of parameter - input
+    // variable types: Integer, Float, Boolen, Path, String
+
+    batch: String
+    character: String
+}
+
+workflow {
+    main:
+    // create a channel for inputs
+    greeting_ch = channel.fromPath(params.input)
+                        .view { csv -> "before splitCSV: $csv" }
+                        .splitCsv()
+                        .map { item -> item[0] }
+                        .view {csv -> "afetr splitCSV: $csv"}
+
+    // emit a greeting
+    sayHello(greeting_ch)
+    // the params.input instruct nextflow to expect a --input paramter from command line
+
+    // Conveniently, Nextflow automatically packages the output of a process into a channel.
+    // We can refer to the output channel of a process as <process>.out
+
+    convertToUpper(sayHello.out)
+    collectGreetings(convertToUpper.out.collect(),params.batch)
+    cowpy(collectGreetings.out.outfile, params.character)
+
+
+    publish:
+    first_output = sayHello.out
+    uppercased = convertToUpper.out
+    collected = collectGreetings.out.outfile
+    batch_report = collectGreetings.out.report
+    cowpy_out = cowpy.out
+}
+
+// set output mode in config file
+output {
+    first_output{
+        path { "03_${sayHello.name}" }
+    }
+
+    cowpy_out {
+        path { "01_${cowpy.name}" }
+    }
+
+    uppercased{
+        path { "02_${convertToUpper.name}" }
+    }
+
+    collected {
+        path { "04_${collectGreetings.name}" }
+    }
+
+    batch_report {
+        path { "05_${collectGreetings.name}" }
+    }
+}

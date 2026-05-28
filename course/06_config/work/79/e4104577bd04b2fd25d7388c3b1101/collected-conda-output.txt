@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/config/work/e8/0c177e1c4a2917df373f80d0cf8468/collected-conda-output.txt
