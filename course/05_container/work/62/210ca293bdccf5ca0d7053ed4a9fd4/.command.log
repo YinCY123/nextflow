@@ -1,0 +1,63 @@
+Unable to find image 'community.wave.seqera.io/library/cowpy:1.1.5--3db457ae1977a273' locally
+1.1.5--3db457ae1977a273: Pulling from library/cowpy
+dafa2b0c44d2: Pulling fs layer
+dec6b097362e: Pulling fs layer
+f88da01cff0b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+92dc97a3ef36: Pulling fs layer
+403f74b0f85e: Pulling fs layer
+10b8c00c10a5: Pulling fs layer
+17dc7ea432cc: Pulling fs layer
+bb36d6c3110d: Pulling fs layer
+0ea1a16bbe82: Pulling fs layer
+10b8c00c10a5: Waiting
+030a47592a0a: Pulling fs layer
+4f4fb700ef54: Waiting
+c23bdb422167: Pulling fs layer
+e1686ff32a11: Pulling fs layer
+92dc97a3ef36: Waiting
+c23bdb422167: Waiting
+0ea1a16bbe82: Waiting
+17dc7ea432cc: Waiting
+bb36d6c3110d: Waiting
+030a47592a0a: Waiting
+dec6b097362e: Verifying Checksum
+dec6b097362e: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+92dc97a3ef36: Verifying Checksum
+92dc97a3ef36: Download complete
+403f74b0f85e: Verifying Checksum
+403f74b0f85e: Download complete
+10b8c00c10a5: Verifying Checksum
+10b8c00c10a5: Download complete
+17dc7ea432cc: Download complete
+bb36d6c3110d: Verifying Checksum
+bb36d6c3110d: Download complete
+0ea1a16bbe82: Verifying Checksum
+0ea1a16bbe82: Download complete
+030a47592a0a: Verifying Checksum
+030a47592a0a: Download complete
+c23bdb422167: Verifying Checksum
+c23bdb422167: Download complete
+f88da01cff0b: Verifying Checksum
+f88da01cff0b: Download complete
+dafa2b0c44d2: Verifying Checksum
+dafa2b0c44d2: Download complete
+dafa2b0c44d2: Pull complete
+dec6b097362e: Pull complete
+f88da01cff0b: Pull complete
+4f4fb700ef54: Pull complete
+92dc97a3ef36: Pull complete
+403f74b0f85e: Pull complete
+10b8c00c10a5: Pull complete
+17dc7ea432cc: Pull complete
+bb36d6c3110d: Pull complete
+0ea1a16bbe82: Pull complete
+030a47592a0a: Pull complete
+c23bdb422167: Pull complete
+e1686ff32a11: Verifying Checksum
+e1686ff32a11: Download complete
+e1686ff32a11: Pull complete
+Digest: sha256:1ebc0043e8cafa61203bf42d29fd05bd14e7b4298e5e8cf986504c15f5aa4160
+Status: Downloaded newer image for community.wave.seqera.io/library/cowpy:1.1.5--3db457ae1977a273

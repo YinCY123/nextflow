@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/course/01_hello_world/work/0e/5e17e99ab2c2188f90694006d40b12/UPPER-Bonjour-output.txt

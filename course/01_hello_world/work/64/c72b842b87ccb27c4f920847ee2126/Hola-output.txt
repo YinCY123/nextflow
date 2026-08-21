@@ -1,0 +1,1 @@
+/home/yincy/disk14/git/nextflow/course/01_hello_world/work/71/a5aabd10b64e2a16694c1ce33acd49/Hola-output.txt

@@ -11,7 +11,7 @@ params{
     // variable types: Integer, Float, Boolen, Path, String
 
     batch: String = 'trio'
-    character: String = "turtle"
+    character: String = "milk"
 }
 
 workflow {

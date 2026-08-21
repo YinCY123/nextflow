@@ -1,3 +1,24 @@
-2026-05-24 11:39:54	-	exotic_jennings	-	c43104d59560c59aea18b2d863430034	ba259cbd-3016-4088-ba56-e6f03b119585	nextflow run hello_world.nf --resume
-2026-05-24 11:40:54	1.9s	festering_visvesvaraya	OK	c43104d59560c59aea18b2d863430034	ba259cbd-3016-4088-ba56-e6f03b119585	nextflow run hello_world.nf -resume
-2026-05-24 11:41:51	1.7s	high_wright	OK	c43104d59560c59aea18b2d863430034	ba259cbd-3016-4088-ba56-e6f03b119585	nextflow run hello_world.nf -resume
+2026-08-20 17:09:26	2.1s	astonishing_mclean	ERR	296181bdd367fa902fe5c22ac99de432	a372b2fd-737d-4dc5-870d-91252703198d	nextflow run hello_world.nf
+2026-08-20 17:13:32	1.9s	nauseous_darwin	ERR	0c11c10d1e135578223af92a11b47150	20ac3a84-5a13-4f74-82ce-0a9138e2443b	nextflow run hello_world.nf
+2026-08-20 17:22:49	2.1s	spontaneous_darwin	ERR	27fc9866a979068ab690bc3cfffa5f3c	bb30ba69-6da6-4585-bdc7-9d536228a442	nextflow run hello_world.nf
+2026-08-20 17:24:35	1.9s	determined_mclean	OK	6ccb4b12bd706e4a0af4ff84504d7d96	f035e67e-d08a-4391-b6a2-633c6577b70a	nextflow run hello_world.nf
+2026-08-20 17:25:20	2.4s	irreverent_brown	OK	6ccb4b12bd706e4a0af4ff84504d7d96	908b7fc5-1cc9-4f2a-ac1b-86aa7eb78a0d	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:25:35	2.2s	disturbed_curran	OK	6ccb4b12bd706e4a0af4ff84504d7d96	e0e8a702-8dbd-4f9c-852a-e92c8992bfa9	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:30:36	2.5s	maniac_meitner	OK	6ccb4b12bd706e4a0af4ff84504d7d96	e0e8a702-8dbd-4f9c-852a-e92c8992bfa9	nextflow run hello_world.nf --input greeting.csv -resume
+2026-08-20 17:45:07	-	elated_keller	-	413d0a8d7ffaba76018a93d708e10d52	a27eb169-3714-46e0-b2c2-6aa5976e9867	nextflow run hello_world.nf
+2026-08-20 17:47:36	1.9s	kickass_sax	ERR	6c3480958a325e585b0d79448d4f032f	234d6268-f82b-4cc7-9b52-c2fa85ef33e4	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:47:53	2.4s	naughty_leavitt	ERR	cb44474524384c8425c2aebf430503f9	a7aacb01-ae7a-4223-9727-a97329ca5a3b	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:52:23	-	marvelous_magritte	-	ac52ec48e8812651d8114196f1f905fd	7e45ae94-a21d-45ea-a56a-a3528c5e9ae3	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:57:00	2.4s	kickass_lovelace	ERR	28e5b4d5a418a321349b472007305c58	056772b3-71ac-48e6-a9da-27f11ad94924	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:58:43	2.5s	deadly_archimedes	ERR	28e5b4d5a418a321349b472007305c58	15a8bb75-2b2e-4e6a-87fd-c263ef6cd13c	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 17:59:50	2.3s	romantic_legentil	ERR	d133d1b35446669ff05601f817093a6f	a1ce8dc9-648d-4663-99b0-22e8e8e216c2	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 18:03:26	2.1s	ridiculous_cantor	OK	94cb4c3f78b3e4264adaf93d042151c9	b3e3fa7a-9ced-4fd4-830a-cec21203f410	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 18:03:47	1.9s	trusting_hopper	OK	2e574847240f205c95b6b8eb784ae6ec	cee2bfa4-9395-4051-8fb8-22de069e72bf	nextflow run hello_world.nf --input greeting.csv
+2026-08-20 21:12:20	-	tiny_fermat	-	3cd6595aa93a3cca6c2c4a5c81e26511	cee2bfa4-9395-4051-8fb8-22de069e72bf	nextflow run hello_world.nf -resume --batch trio
+2026-08-20 21:12:57	-	goofy_bartik	-	cef4f0f84a705af7353c18692c499cc4	cee2bfa4-9395-4051-8fb8-22de069e72bf	nextflow run hello_world.nf -resume --batch trio
+2026-08-20 21:15:24	2s	modest_curran	OK	cef4f0f84a705af7353c18692c499cc4	cee2bfa4-9395-4051-8fb8-22de069e72bf	nextflow run hello_world.nf -resume --batch trio --input greeting.csv
+2026-08-21 09:16:25	-	insane_miescher	-	c9aef578e8b4345ed1d6074ced80337d	b8b890a6-e86c-4afb-b609-1848e9d2abd6	nextflow run hello_world.nf
+2026-08-21 09:16:37	2.6s	loquacious_woese	ERR	c9aef578e8b4345ed1d6074ced80337d	5896f6ed-85d2-46ff-aad3-1d60431c4c02	nextflow run hello_world.nf
+2026-08-21 09:17:10	2s	hopeful_euclid	ERR	4ac3050c7b5711a96ed3b819bd0205d5	81988bd9-1a23-4562-b847-0c172ad37b65	nextflow run hello_world.nf --batch trio
+2026-08-21 09:21:24	2.7s	curious_mclean	ERR	f3c7a9f234696743bb3227302c5893b9	8523bc2b-ebd7-4e22-b30c-7c793c6928ff	nextflow run hello_world.nf --batch trio
+2026-08-21 09:22:53	2.5s	sick_torricelli	OK	5fb5e3fd5817b40fc3b30d43212d7ca1	c7e660d6-7030-493e-8c5e-d3fcbaceab04	nextflow run hello_world.nf --batch trio

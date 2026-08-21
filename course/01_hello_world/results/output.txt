@@ -1,1 +1,0 @@
-/home/yincy/github/nextflow/hello_world/work/12/cda4ab93a73cf1fef3f13d5f9f6549/output.txt

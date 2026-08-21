@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/opt/conda/bin/cowpy", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/opt/conda/lib/python3.13/site-packages/cowpy/cow.py", line 1215, in main
+    print(cow(eyes=args.eyes,
+          ~~~^^^^^^^^^^^^^^^^
+          tongue=args.tongue,
+          ^^^^^^^^^^^^^^^^^^^
+          thoughts=args.thoughts
+          ^^^^^^^^^^^^^^^^^^^^^^
+              ).milk(msg)
+              ^
+TypeError: 'str' object is not callable
