@@ -1,4 +1,5 @@
-*/.nextflow.log*
-.nextflow/
-work/
-results/
+# Nextflow runtime files and directories
+**/.nextflow.log*
+**/.nextflow/
+**/work/
+**/results/
