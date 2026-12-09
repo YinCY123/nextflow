@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/course/05_container/work/93/d749b485fc6ea6f12dc67c54a6418d/UPPER-Banjour-output.txt

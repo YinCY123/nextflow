@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/course/01_hello_world/work/21/8565693f19b37b3147d334c0cfe9b3/UPPER-Hola-output.txt

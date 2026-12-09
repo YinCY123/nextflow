@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/workflow/work/1b/f6251b3594918bd295a459078e5add/Banjour_output.txt

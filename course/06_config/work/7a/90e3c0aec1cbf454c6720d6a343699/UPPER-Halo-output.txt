@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/config/work/0e/f65b29d4c5ee84880a2c0469d08f7c/UPPER-Halo-output.txt

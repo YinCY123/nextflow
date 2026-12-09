@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/workflow/work/5b/4261976fb9ed03e9a5605e5d6370c9/Halo_output.txt

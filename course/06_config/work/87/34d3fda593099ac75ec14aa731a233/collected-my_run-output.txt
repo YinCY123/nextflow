@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/config/work/58/a5c708a102336ad617ef2e26473179/collected-my_run-output.txt

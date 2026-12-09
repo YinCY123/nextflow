@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/config/work/71/c8aa9c1b4dd8c39ea80734eef8dded/Hello-output.txt

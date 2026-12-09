@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/config/work/c1/6d42afeb7d84134ff48942d30f4990/collected-yaml-output.txt

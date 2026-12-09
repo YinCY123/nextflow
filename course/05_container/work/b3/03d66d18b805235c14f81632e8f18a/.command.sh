@@ -1,3 +1,0 @@
-#!/bin/bash -ue
-cat UPPER-Halo-output.txt UPPER-Banjour-output.txt UPPER-Hello-output.txt > 'collected-trio-output.txt'
-echo 'There were 3 greetings in this batch.' > 'trio-report.txt'

@@ -1,5 +1,0 @@
-#!/home/yincy/disk14/git/nextflow/config/work/conda/env-898314d566668b6587ad714ae06b8520/bin/python3.14
-
-from idlelib.pyshell import main
-if __name__ == '__main__':
-    main()

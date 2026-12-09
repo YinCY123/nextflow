@@ -1,1 +1,0 @@
-/home/yincy/disk14/git/nextflow/config/work/aa/a2ca2a67c2e269e6d622dbb4041ee1/UPPER-Hello-output.txt
