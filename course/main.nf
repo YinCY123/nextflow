@@ -5,11 +5,11 @@ include { convertToUpper } from "./modules/convertToUpper.nf"
 include { collectGreetings } from './modules/collectGreetings.nf'
 include { cowpy } from "./modules/cowpy.nf"
 
-
+// moved to the nextflow.config file
 params {
-    greeting: Path = './data/greetings.csv'
-    batch_name: String = "batch"
-    character: String = "turkey"
+    greeting: Path
+    batch_name: String
+    character: String
 }
 
 workflow {
@@ -26,7 +26,6 @@ workflow {
     collectGreetings(convertToUpper.out.collect(), params.batch_name)
     cowpy(collectGreetings.out.outfile, params.character)
 
-
     publish:
     first_output = sayHello.out
     uppercased = convertToUpper.out
@@ -37,27 +36,27 @@ workflow {
 
 output {
     first_output {
-        path 'hello_containers/intermediates'
+        path "${params.batch_name}/intermediates/sayHello"
         mode 'copy'
     }
 
     uppercased {
-        path 'hello_containers/intermediates'
+        path "${params.batch_name}/intermediates/convertToUpper"
         mode 'copy'
     }
 
     collected {
-        path 'hello_containers/intermediates'
+        path "${params.batch_name}/intermediates/collectGreetings"
         mode 'copy'
     }
 
     batch_report {
-        path 'hello_containers'
+        path "${params.batch_name}/intermediates/collectGreetings"
         mode 'copy'
     }
 
     cowpy_art {
-        path "hello_containers"
+        path "${params.batch_name}/intermediates/cowpy"
         mode 'copy'
     }
 }

@@ -10,6 +10,6 @@ process sayHello {
 
     script:
     """
-    echo "${greeting}" > "${greeting}_output.txt"
+    echo "Hello, ${greeting}" > "${greeting}_output.txt"
     """
 }
