@@ -1,0 +1,45 @@
+# input and output quantifiers
+In standard Nextflow processes, there are 6 input qualifiers and 6 output qualifiers (with 4 shared between both, making 8 distinct qualifiers in total).
+
+- val: 
+    + input & output
+    + passes any nextflow values
+
+- path
+    + input & output
+    + stages input files/directories into the task work folder or captures output files/globs.
+
+- env
+    + input & output
+    + Sets an environemnt variable inside the task script (input) or captures an exported variable after execution (output)
+
+- tuple
+    + input & output
+    + groups multiple values/files together as a single bundled item
+
+- stdin
+    + input only
+    + pipes the incoming channel value directly into the process's standard input
+
+- stdout
+    + output only
+    + captures everything the task scripts prints to standard output and emits it as a string.
+
+- eval
+    + output only
+    + executes a shell command after the main script finishes and captures its stdout
+    + added in nextflow 24.04; commonly used for tool versions.
+
+# variable types
+```
+name: type = value
+```
+
+- String
+- Integer
+- Float
+- Boolen
+- Path
+
+
+
