@@ -1,0 +1,4 @@
+sample_id,fastq_1,fastq_2
+SRR24765999,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24765999_R1.fastq.gz,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24765999_R2.fastq.gz
+SRR24766000,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766000_R1.fastq.gz,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766000_R2.fastq.gz
+SRR24766000,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766001_R1.fastq.gz,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766001_R2.fastq.gz
