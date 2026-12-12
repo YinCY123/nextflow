@@ -6,3 +6,7 @@
 
 # Un-ignore .nf files
 !*.nf
+
+# un-ignore config file
+!*/nextflow.config
+!*/*.yaml
