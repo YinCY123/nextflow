@@ -1,5 +1,8 @@
-# Nextflow runtime files and directories
-**/.nextflow.log*
-**/.nextflow/
-**/work/
-**/results/
+# Ignore everything
+*
+
+# Un-ignore subdirectories so Git can traverse into them
+!*/
+
+# Un-ignore .nf files
+!*.nf
