@@ -1,10 +1,9 @@
 process fastqc {
     input:
-    path file
+    tuple val(sample_id), path(file)
 
     output:
-    path "*_fastqc.html", emit: html
-    path "*_fastqc.zip", emit: zip
+    path "*_fastqc.{zip,html}", emit: fastqc
 
     script:
     """

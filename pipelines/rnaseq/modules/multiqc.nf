@@ -1,14 +1,14 @@
 process multiqc {
     input:
     path input_dir
-    val output_name
+    val report_index
 
     output:
-    path "${output_name}.html", emit: merged_html
-    path "${output_name}_data", emit: merged_data
+    path "${report_index}.html", emit: merged_html
+    path "${report_index}_data", emit: merged_data
 
     script:
     """
-    multiqc ${input_dir} -n ${output_name}
+    multiqc ${input_dir} -n ${report_index}
     """
 }

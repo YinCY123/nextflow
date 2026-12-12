@@ -1,4 +1,0 @@
-sample_id,fastq_path
-SRR24765999,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24765999_R1.fastq.gz
-SRR24766000,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766000_R1.fastq.gz
-SRR24766000,/home/yincy/disk14/git/nextflow/pipelines/rnaseq/fastq/SRR24766001_R1.fastq.gz
