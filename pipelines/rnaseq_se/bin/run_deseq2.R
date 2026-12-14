@@ -1,0 +1,134 @@
+#!/usr/local/bin/Rscript Rscript
+
+suppressPackageStartupMessages(expr = list(
+    library(magrittr)
+    library(DESeq2),
+    library(optparse),
+    library(tibble), 
+    library(ggplot2), 
+    library(rlang)
+))
+
+# define command-line options
+option_list <- OptionParser(
+    option_list = list(
+        make_option(opt_str = c("-c", "--counts"), 
+            type = "character", 
+            default = NULL, 
+            help = "path to merged count matrix CSV", 
+            metavar = "FILE"), 
+        make_option(opt_str = c("-m", "--metadata"), 
+            type = "character", 
+            default = NULL, 
+            help = "path to sample metadata CSV", 
+            metavar = "FILE"), 
+        make_option(opt_str = c("-f", "--factor"), 
+            type = "character", 
+            default = "condition", 
+            help = "metadata column name for contrast [default: %default]", 
+            metavar = "STRING"), 
+        make_option(opt_str = c("-t", "--test"), 
+            type = "character", 
+            default = NULL, 
+            help = "Test / numerator group name", 
+            metavar = "STRING"), 
+        make_option(opt_str = c("-r", "--ref"), 
+            type = "character", 
+            default = NULL, 
+            help = "Reference / denominator group name", 
+            metavar = "STRING"), 
+        make_option(opt_str = c("-o", "--out_prefix"), 
+            type = "character", 
+            default = "deseq2", 
+            help = "output file prefix [default: %default]", 
+            metavar = "STRING")
+    )
+)
+opt <- parse_args(option_list)
+
+# validate required arguments
+required_opts <- c("counts", "metadata", "test", "ref")
+ids <- sapply(required_opts, function(x){is.null(x)})
+missing_opts <- required_opts[ids]
+
+if(length(missing_opts) > 0){
+    print_help(option_list)
+    stop(paste("Missing required arguments: ", paste(missing_opts, collapse = "; ")), call. = FALSE)
+}
+
+# read count matrix and sample metadata
+counts <- read.csv(opt$counts, row.names = 1, check.names = FALSE)
+coldata <- read.csv(opt$metadata, row.names = 1)
+
+# align sample order and set factor
+counts <- counts[, rownames(coldata), drop = FALSE]
+coldata[[opt$factor]] <- factor(coldata[[opt$factor]])
+
+# build DESeqDataSet
+dds <- DESeqDataSetFromMatrix(
+    countData = counts, 
+    colData = coldata, 
+    design = as.formula(paste("~", opt$factor))
+)
+dds <- DESeq(dds)
+
+# extract the results
+tables <- results(dds, contrast = c(opt$factor, opt$test, opt$ref)) %>% 
+    rownames_to_column("symbol")
+
+normalized_counts <- counts(dds, normalized = TRUE)
+
+# export table
+write.table(
+    x = tables,
+    file = paste0(opt$out_prefix, '_differential_results.csv'),
+    sep = ",",
+    col.names = TRUE,
+    row.names = FALSE,
+    quote = FALSE
+)
+
+write.table(
+    x = normalized_counts, 
+    file = paste0(opt$out_prefix, "_normalized_counts.csv"), 
+    sep = ","
+    col.names = TRUE, 
+    row.names = TRUE, 
+    quote = FALSE
+)
+
+
+# PCA
+vsd <- vsd(dds, blind = FALSE)
+mat <- assay(vsd)
+
+# select top 500 most variable genes
+rv <- rowVars(mat)
+slected <- order(rv, decreasing = TRUE)[seq_len(min(500, length(rv)))]
+mat <- mat[selected, ]
+
+pcas <- prcomp(x = t(mat))
+percentVars <- (pcas$sdev^2 / sum(pcas$sdev^2)) * 100
+
+df <- data.frame(
+    pc1 = pcas$x[, 1, drop = TRUE], 
+    pc2 = pcas$x[, 2, drop = TRUE], 
+    sample = rownames(pcas$x)
+)
+
+meta <- coldata %>% tibble::rownames_to_column("sample")
+df <- dplyr::left_join(df, meta, by = "sample")
+
+p <- df %>% 
+    ggplot(aes(pc1, pc2)) +
+    geom_point(aes(color = !!sym(opt$factor)), 
+        size = 2)
+    labs(x = paste0("PC1: ", round(percentVars[1], 3), "%"),
+        y = paste0("PC2: ", round(percentVars[2], 3), "%")) +
+    theme(panel.background = element_blank(), 
+        panel.border = element_rect(fill = NA),
+        axis.line = element_blank())
+ggsave(plot = p, 
+    file = paste0(opt$out_prefix, "_PCA.pdf"), 
+    width = 8, 
+    height = 7)

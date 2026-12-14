@@ -33,6 +33,9 @@ workflow {
     // 03 alignment
     star(trim_galore.out.trimmed_fq, params.index, params.threads)
 
+    // differntial expression analysis
+    deseq2()
+
     publish:
     fastqc_outs = fastqc.out.qc
     merged_raw_qc = multiqc_raw.out.merged_qc
