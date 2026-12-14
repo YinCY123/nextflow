@@ -21,7 +21,7 @@ option_list <- OptionParser(
             default = NULL, 
             help = "path to sample metadata CSV", 
             metavar = "FILE"), 
-        make_option(opt_str = c("-f", "--factor"), 
+        make_option(opt_str = c("-g", "--group"), 
             type = "character", 
             default = "condition", 
             help = "metadata column name for contrast [default: %default]", 
@@ -73,18 +73,18 @@ coldata <- read.csv(opt$metadata, row.names = 1)
 
 # align sample order and set factor
 counts <- counts[, rownames(coldata), drop = FALSE]
-coldata[[opt$factor]] <- factor(coldata[[opt$factor]])
+coldata[[opt$group]] <- factor(coldata[[opt$group]])
 
 # build DESeqDataSet
 dds <- DESeqDataSetFromMatrix(
     countData = counts, 
     colData = coldata, 
-    design = as.formula(paste0("~", opt$factor))
+    design = as.formula(paste0("~", opt$group))
 )
 dds <- DESeq(dds)
 
 # extract the results
-tables <- results(dds, contrast = c(opt$factor, opt$test, opt$ref)) %>% 
+tables <- results(dds, contrast = c(opt$group, opt$test, opt$ref)) %>% 
     as.data.frame() %>% 
     rownames_to_column("symbol")
 
@@ -102,12 +102,63 @@ write.table(
 
 write.table(
     x = normalized_counts, 
-    file = paste0(opt$out_prefix, "_normalized_counts.csv"), 
+    file = "normalized_counts.csv", 
     sep = ",",
     col.names = TRUE, 
     row.names = TRUE, 
     quote = FALSE
 )
+
+# Resolve helper paths from this script, independent of the task working directory.
+# script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+# cat(script_arg)
+# if (length(script_arg) != 1L) {
+#     stop("Unable to determine the directory containing run_deseq2.R")
+# }
+# script_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
+
+helper_path <- Sys.which("volcano.R")
+if (helper_path == "") {
+    # Fallback if running locally outside Nextflow without bin/ in $PATH
+    script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+    script_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
+    helper_path <- file.path(script_dir, "volcano.R")
+}
+
+
+# volcano
+source(helper_path)
+p <- volcano(tbl = tables, y_threshold = 0.5)
+ggsave(plot = p, file = "volcano.pdf", width = 7, height = 7)
+
+# heatmap
+source(file.path(dirname(helper_path), "heatmap.R"))
+top30 <- c(
+    tables %>% 
+        dplyr::filter(log2FoldChange > 0) %>% 
+        dplyr::arrange(pvalue) %>% 
+        dplyr::slice_head(n = 15) %>% 
+        dplyr::pull(symbol), 
+    tables %>% 
+        dplyr::filter(log2FoldChange < 0) %>% 
+        dplyr::arrange(pvalue) %>% 
+        dplyr::slice_head(n = 15) %>% 
+        dplyr::pull(symbol)
+)
+top30 <- intersect(top30, rownames(normalized_counts))
+if (!length(top30)) {
+    gene_variances <- apply(log2(normalized_counts + 1), 1, var)
+    top30 <- names(sort(gene_variances, decreasing = TRUE))[
+        seq_len(min(30, length(gene_variances)))
+    ]
+}
+
+pdf(file = "heatmap.pdf", width = 7, height = 7)
+heatmap(x = normalized_counts[top30, , drop = FALSE], 
+    scale = "row", 
+    annotation_col = data.frame(group = coldata[[opt$group]], 
+                                row.names = rownames(coldata)))
+dev.off()
 
 
 # PCA
@@ -139,7 +190,7 @@ df <- dplyr::left_join(df, meta, by = "sample")
 
 p <- df %>% 
     ggplot(aes(pc1, pc2)) +
-    geom_point(aes(color = !!sym(opt$factor)), 
+    geom_point(aes(color = !!sym(opt$group)), 
         size = 2) +
     labs(x = paste0("PC1: ", round(percentVars[1], 1), "%"),
         y = paste0("PC2: ", round(percentVars[2], 1), "%")) +
@@ -147,6 +198,6 @@ p <- df %>%
         panel.border = element_rect(fill = NA),
         axis.line = element_blank())
 ggsave(plot = p, 
-    file = paste0(opt$out_prefix, "_PCA.pdf"), 
+    file = "PCA.pdf", 
     width = 5.5, 
     height = 5)

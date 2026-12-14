@@ -48,6 +48,7 @@ workflow {
     mtx = MERGE_STAR.out.merged_mtx
     deseq2(mtx, params.file, params.contrast_col, params.test_group, params.ref_group)
 
+
     publish:
     fastqc_outs = fastqc.out.qc
     merged_raw_qc = multiqc_raw.out.merged_qc
@@ -71,6 +72,7 @@ workflow {
     diff_table = deseq2.out.diff_res
     normalized_mtx = deseq2.out.normalized_mtx
     pca = deseq2.out.pca
+    deg = deseq2.out.deg
 }
 
 
@@ -132,6 +134,10 @@ output {
         mode "copy"
     }
     pca {
+        path "04_differential_test"
+        mode "copy"
+    }
+    deg {
         path "04_differential_test"
         mode "copy"
     }
