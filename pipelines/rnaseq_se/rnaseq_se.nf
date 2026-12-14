@@ -3,6 +3,8 @@ include { multiqc as multiqc_raw } from "./modules/multiqc.nf"
 include { trim_galore } from "./modules/trim_galore.nf"
 include { multiqc as multiqc_trim } from "./modules/multiqc.nf"
 include { star } from "./modules/star.nf"
+include { MERGE_STAR } from "./modules/MERGE_STAR.nf"
+include { deseq2 } from "./modules/deseq2.nf"
 
 params {
     file: Path
@@ -10,6 +12,11 @@ params {
 
     index: Path
     threads: Integer
+
+    feat_index: Integer
+    contrast_col: String
+    test_group: String
+    ref_group: String
 }
 
 workflow {
@@ -33,8 +40,13 @@ workflow {
     // 03 alignment
     star(trim_galore.out.trimmed_fq, params.index, params.threads)
 
+    // merge the pre-sample counts
+    chs = star.out.count.map { sample_id, count -> count }.collect()
+    MERGE_STAR(chs, params.feat_index)
+
     // differntial expression analysis
-    deseq2()
+    mtx = MERGE_STAR.out.merged_mtx
+    deseq2(mtx, params.file, params.contrast_col, params.test_group, params.ref_group)
 
     publish:
     fastqc_outs = fastqc.out.qc
@@ -51,6 +63,14 @@ workflow {
     star_count = star.out.count
     star_log = star.out.log
     star_sj = star.out.sj
+
+    // merged count matrix
+    merged_mtx = MERGE_STAR.out.merged_mtx
+
+    // DESeq2
+    diff_table = deseq2.out.diff_res
+    normalized_mtx = deseq2.out.normalized_mtx
+    pca = deseq2.out.pca
 }
 
 
@@ -95,6 +115,24 @@ output {
     }
     star_sj {
         path {sample, out -> "03_star_outs/$sample"}
+        mode "copy"
+    }
+    merged_mtx {
+        path "03_star_outs"
+        mode "copy"
+    }
+
+    // DESeq2
+    diff_table {
+        path "04_differential_test"
+        mode "copy"
+    }
+    normalized_mtx {
+        path "04_differential_test"
+        mode "copy"
+    }
+    pca {
+        path "04_differential_test"
         mode "copy"
     }
 }

@@ -7,14 +7,14 @@ process deseq2 {
     val ref_group
 
     output:
-    path "*._differential_results.csv", emit: diff_res
-    path "*._normalized_counts.csv", emit: normalized_mtx
+    path "*_differential_results.csv", emit: diff_res
+    path "*_normalized_counts.csv", emit: normalized_mtx
     path "*_PCA.pdf", emit: pca
 
     script:
     def prefix = "${test_group}_vs_${ref_group}"
     """
-    run_deseq2.R \\
+    Rscript ${projectDir}/bin/run_deseq2.R \\
         --counts ${count_matrix} \\
         --metadata ${sample_meta} \\
         --factor ${contrast_col} \\

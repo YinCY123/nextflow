@@ -1,13 +1,12 @@
-#!/usr/local/bin/Rscript Rscript
-
-suppressPackageStartupMessages(expr = list(
+#!/usr/bin Rscript
+suppressPackageStartupMessages({
     library(magrittr)
-    library(DESeq2),
-    library(optparse),
-    library(tibble), 
-    library(ggplot2), 
+    library(DESeq2)
+    library(optparse)
+    library(tibble)
+    library(ggplot2) 
     library(rlang)
-))
+})
 
 # define command-line options
 option_list <- OptionParser(
@@ -57,7 +56,19 @@ if(length(missing_opts) > 0){
 }
 
 # read count matrix and sample metadata
-counts <- read.csv(opt$counts, row.names = 1, check.names = FALSE)
+counts <- read.table(opt$counts, 
+    row.names = 1, 
+    check.names = FALSE, 
+    header = TRUE, 
+    sep = "\t")
+
+# filtering
+counts_cpm <- edgeR::cpm(counts)
+ids <- apply(counts_cpm, 1, function(x){
+    mean(x > 0.2) > 0.2
+})
+counts <- counts[ids,]
+
 coldata <- read.csv(opt$metadata, row.names = 1)
 
 # align sample order and set factor
@@ -68,12 +79,13 @@ coldata[[opt$factor]] <- factor(coldata[[opt$factor]])
 dds <- DESeqDataSetFromMatrix(
     countData = counts, 
     colData = coldata, 
-    design = as.formula(paste("~", opt$factor))
+    design = as.formula(paste0("~", opt$factor))
 )
 dds <- DESeq(dds)
 
 # extract the results
 tables <- results(dds, contrast = c(opt$factor, opt$test, opt$ref)) %>% 
+    as.data.frame() %>% 
     rownames_to_column("symbol")
 
 normalized_counts <- counts(dds, normalized = TRUE)
@@ -91,7 +103,7 @@ write.table(
 write.table(
     x = normalized_counts, 
     file = paste0(opt$out_prefix, "_normalized_counts.csv"), 
-    sep = ","
+    sep = ",",
     col.names = TRUE, 
     row.names = TRUE, 
     quote = FALSE
@@ -99,20 +111,26 @@ write.table(
 
 
 # PCA
-vsd <- vsd(dds, blind = FALSE)
+vsd <- tryCatch(
+    vst(dds, blind = FALSE),
+    error = function(e) {
+        message("vst() subsampling threshold not met; falling back to varianceStabilizingTransformation()")
+        varianceStabilizingTransformation(dds, blind = FALSE)
+    }
+)
 mat <- assay(vsd)
 
 # select top 500 most variable genes
 rv <- rowVars(mat)
-slected <- order(rv, decreasing = TRUE)[seq_len(min(500, length(rv)))]
+selected <- order(rv, decreasing = TRUE)[seq_len(min(500, length(rv)))]
 mat <- mat[selected, ]
 
 pcas <- prcomp(x = t(mat))
 percentVars <- (pcas$sdev^2 / sum(pcas$sdev^2)) * 100
 
 df <- data.frame(
-    pc1 = pcas$x[, 1, drop = TRUE], 
-    pc2 = pcas$x[, 2, drop = TRUE], 
+    pc1 = pcas$x[, 1], 
+    pc2 = pcas$x[, 2], 
     sample = rownames(pcas$x)
 )
 
@@ -122,13 +140,13 @@ df <- dplyr::left_join(df, meta, by = "sample")
 p <- df %>% 
     ggplot(aes(pc1, pc2)) +
     geom_point(aes(color = !!sym(opt$factor)), 
-        size = 2)
-    labs(x = paste0("PC1: ", round(percentVars[1], 3), "%"),
-        y = paste0("PC2: ", round(percentVars[2], 3), "%")) +
+        size = 2) +
+    labs(x = paste0("PC1: ", round(percentVars[1], 1), "%"),
+        y = paste0("PC2: ", round(percentVars[2], 1), "%")) +
     theme(panel.background = element_blank(), 
         panel.border = element_rect(fill = NA),
         axis.line = element_blank())
 ggsave(plot = p, 
     file = paste0(opt$out_prefix, "_PCA.pdf"), 
-    width = 8, 
-    height = 7)
+    width = 5.5, 
+    height = 5)
