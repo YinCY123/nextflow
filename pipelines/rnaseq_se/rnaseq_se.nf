@@ -24,7 +24,7 @@ workflow {
     file_channel = channel.fromPath(params.file, checkIfExists: true)
                           .splitCsv( header: true )
                           .map{ row -> [row.sample_id, file(row.fastq_path)] }
-                          .view{ fastq -> "Fastq: $fastq" }
+                        //   .view{ fastq -> "Fastq: $fastq" }
     // 01 fastqc
     fastqc(file_channel)
 
@@ -41,7 +41,7 @@ workflow {
     star(trim_galore.out.trimmed_fq, params.index, params.threads)
 
     // merge the pre-sample counts
-    chs = star.out.count.map { sample_id, count -> count }.collect()
+    chs = star.out.count.map{ sample_id, count -> count }.collect()
     MERGE_STAR(chs, params.feat_index)
 
     // differntial expression analysis

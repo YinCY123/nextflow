@@ -109,30 +109,19 @@ write.table(
     quote = FALSE
 )
 
-# Resolve helper paths from this script, independent of the task working directory.
-# script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-# cat(script_arg)
-# if (length(script_arg) != 1L) {
-#     stop("Unable to determine the directory containing run_deseq2.R")
-# }
-# script_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
-
-helper_path <- Sys.which("volcano.R")
-if (helper_path == "") {
-    # Fallback if running locally outside Nextflow without bin/ in $PATH
-    script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-    script_dir <- dirname(normalizePath(sub("^--file=", "", script_arg)))
-    helper_path <- file.path(script_dir, "volcano.R")
-}
-
-
 # volcano
-source(helper_path)
-p <- volcano(tbl = tables, y_threshold = 0.5)
-ggsave(plot = p, file = "volcano.pdf", width = 7, height = 7)
+volcano_path <- Sys.which("volcano.R")
+source(volcano_path)
+p <- volcano(tbl = tables)
+ggsave(plot = p, 
+    file = "volcano.pdf", 
+    width = 6, 
+    height = 6)
 
 # heatmap
-source(file.path(dirname(helper_path), "heatmap.R"))
+heatmap_path <- Sys.which("heatmap.R")
+source(heatmap_path)
+
 top30 <- c(
     tables %>% 
         dplyr::filter(log2FoldChange > 0) %>% 
@@ -153,7 +142,7 @@ if (!length(top30)) {
     ]
 }
 
-pdf(file = "heatmap.pdf", width = 7, height = 7)
+pdf(file = "top30_heatmap.pdf", width = 7, height = 7)
 heatmap(x = normalized_counts[top30, , drop = FALSE], 
     scale = "row", 
     annotation_col = data.frame(group = coldata[[opt$group]], 
